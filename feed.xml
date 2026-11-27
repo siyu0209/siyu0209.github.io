@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>周涛 · 技术笔记</title>
+    <link>https://siyu0209.github.io/notes/</link>
+    <description>把项目里踩过的坑按机制写清楚。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 27 Nov 2026 14:53:11 GMT</lastBuildDate>
+    <atom:link href="https://siyu0209.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HLS 反代：补的不是 Referer，是完整请求上下文</title>
+      <link>https://siyu0209.github.io/notes/hls-relay-headers/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/hls-relay-headers/</guid>
+      <pubDate>Sat, 21 Nov 2026 16:00:00 GMT</pubDate>
+      <description>只补 Referer 仍然 403 的四种情况，以及一个能跑通的最小反代结构。</description>
+    </item>
+    <item>
+      <title>把 aria2 塞进 Android：进程、RPC 和两套界面的边界</title>
+      <link>https://siyu0209.github.io/notes/aria2-on-android/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/aria2-on-android/</guid>
+      <pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate>
+      <description>静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。</description>
+    </item>
+    <item>
+      <title>Anthropic ⇄ OpenAI：SSE 转换的边界条件</title>
+      <link>https://siyu0209.github.io/notes/sse-protocol-bridge/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/sse-protocol-bridge/</guid>
+      <pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate>
+      <description>字段映射只是第一层；半包、事件类型、[DONE] 和断连处理才是会把人卡住的地方。</description>
+    </item>
+  </channel>
+</rss>

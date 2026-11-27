@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>Claude Code Relay Proxy · 周涛</title>
+    <meta name="description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Claude Code Relay Proxy · 周涛" />
+    <meta property="og:description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
+    <meta property="og:url" content="https://siyu0209.github.io/projects/claude-code-relay/" />
+    <meta property="og:image" content="https://siyu0209.github.io/projects/relay-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1000" />
+    <meta property="og:image:alt" content="Claude Code Relay Proxy · 周涛" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Claude Code Relay Proxy · 周涛" />
+    <meta name="twitter:description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
+    <meta name="twitter:image" content="https://siyu0209.github.io/projects/relay-cover.jpg" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/projects/claude-code-relay/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Claude Code Relay Proxy","description":"一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。","url":"https://siyu0209.github.io/projects/claude-code-relay/","image":"https://siyu0209.github.io/projects/relay-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"JavaScript, Node.js, VS Code API, 协议转换, SSE 流式","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/claude-code-relay-proxy"}</script>
+  
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
+    <p class="eyebrow">2026 · 周涛</p>
+    <h1>Claude Code Relay Proxy</h1>
+    <p>让只说 Anthropic 协议的 Claude Code，用上只提供 OpenAI 协议的中转站</p>
+    <p>一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。</p>
+    <h2>关键结果</h2>
+    <ul><li>本地探测上游协议，按需分流</li><li>只改 VS Code 环境变量，停用即还原</li><li>三个文件 945 行，零 npm 依赖</li></ul>
+    <p>Claude Code 可以直接连 OpenAI 格式的中转站，换站只改一处配置；扩展停用即还原，原有的 CCswitch 配置不会被污染。源码与 VSIX 已公开，MIT。</p>
+    <p><a href="https://github.com/siyu0209/claude-code-relay-proxy">源码</a> · <a href="https://github.com/siyu0209/claude-code-relay-proxy/releases/download/v0.1.0/claude-code-relay-0.1.0.vsix">下载</a> · <a href="https://github.com/siyu0209/claude-code-relay-proxy#readme">文档</a></p>
+    <p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
+  </body>
+</html>

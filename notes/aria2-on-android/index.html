@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>把 aria2 塞进 Android：进程、RPC 和两套界面的边界 · 周涛</title>
+    <meta name="description" content="静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="把 aria2 塞进 Android：进程、RPC 和两套界面的边界 · 周涛" />
+    <meta property="og:description" content="静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。" />
+    <meta property="og:url" content="https://siyu0209.github.io/notes/aria2-on-android/" />
+    <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="周涛 · 技术作品集：Android 客户端 / WebGL 场景 / AI 工具链" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="把 aria2 塞进 Android：进程、RPC 和两套界面的边界 · 周涛" />
+    <meta name="twitter:description" content="静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。" />
+    <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/notes/aria2-on-android/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"TechArticle","headline":"把 aria2 塞进 Android：进程、RPC 和两套界面的边界","description":"静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。","datePublished":"2026-11-20","inLanguage":"zh-CN","keywords":"Android, aria2, Kotlin","url":"https://siyu0209.github.io/notes/aria2-on-android/","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"}}</script>
+  
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner"><p class="eyebrow">Notes</p><h1>把 aria2 塞进 Android：进程、RPC 和两套界面的边界</h1><p>静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。</p><p>aria2 是命令行程序。把它放进 Android，要解决四件事：二进制怎么放、进程怎么活、状态怎么读、两套界面怎么不打架。</p><h2>二进制</h2><p>不能直接执行 assets 里的文件。首次启动把对应 ABI 的 `libaria2c.so` 从 jniLibs 复制到 `filesDir/bin`，设置可执行位，再从私有目录启动。</p><pre>val bin = File(context.filesDir, &quot;bin/aria2c&quot;).apply { setExecutable(true) }
+val process = ProcessBuilder(
+    bin.absolutePath,
+    &quot;--enable-rpc&quot;,
+    &quot;--rpc-listen-all=false&quot;,
+    &quot;--rpc-secret=$token&quot;,
+    &quot;--save-session=${File(context.filesDir, &quot;aria2.session&quot;)}&quot;,
+    &quot;--input-file=${File(context.filesDir, &quot;aria2.session&quot;)}&quot;
+).redirectErrorStream(true).start()</pre><h2>进程</h2><p>进程会被内存回收、Doze 和崩溃杀掉。用前台服务持有它，退出前保存 session，启动时读回；RPC 端口被占用就换一个，并把新端口写回界面。</p><h2>状态</h2><p>所有操作走 JSON-RPC：`aria2.addUri`、`aria2.tellStatus`、`aria2.pause`。轮询 active / waiting / stopped 三组，合成一份列表。两套 UI 都只读这份模型，不要让 Web 界面直接调 RPC 再各自维护一份状态。</p><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: &quot;1&quot;,
+  &quot;method&quot;: &quot;aria2.addUri&quot;,
+  &quot;params&quot;: [
+    &quot;token:secret&quot;,
+    [&quot;https://example.com/file.zip&quot;],
+    { &quot;dir&quot;: &quot;/sdcard/Download&quot; }
+  ]
+}</pre><h2>两套界面</h2><p>原生界面直接吃 Kotlin 数据类；3B 界面保留原版渲染器，在本地起 BridgeServer 冒充原版后端。切换界面不重启 aria2 进程，设置改动通过同一份状态广播。</p><h2>边界</h2><ul><li>aria2 是 GPLv2，静态二进制随包分发要保留许可证与源码获取方式。</li><li>Android 10 之后后台限制更严，前台服务与常驻通知不是可选项。</li><li>多文件种子要在 addUri 之前定好勾选，事后改选择得重新加任务。</li><li>RPC 只监听 127.0.0.1 并且必须带 secret，否则同网段任何人都能加任务。</li></ul><p><a href="/notes/">← 返回笔记列表</a></p></div></div><!--/seo-fallback--></div>
+  </body>
+</html>

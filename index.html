@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>周涛 · 技术作品集</title>
+    <meta name="description" content="周涛的个人技术作品集：Android 客户端、WebGL 场景、VS Code 扩展。2027 届应届生，六个项目从需求到发布全程独立完成。" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="周涛 · 技术作品集" />
+    <meta
+      property="og:description"
+      content="Android 客户端、WebGL 场景、VS Code 扩展。2027 届应届生，六个项目从需求到发布全程独立完成。"
+    />
+    <meta property="og:url" content="https://siyu0209.github.io/" />
+    <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="周涛 · 技术作品集：Android 客户端 / WebGL 场景 / AI 工具链" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="周涛 · 技术作品集" />
+    <meta
+      name="twitter:description"
+      content="Android 客户端、WebGL 场景、VS Code 扩展。2027 届应届生，六个项目从需求到发布全程独立完成。"
+    />
+    <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"Person","name":"周涛","jobTitle":"Android 客户端 · 音视频 · AI 工具","description":"这里放六个做完并上线的项目：一个聚合多源的 Android 播放器、一个社媒无水印下载器、一个基于 aria2 的 Android 下载管理器、一个给 Claude Code 做协议转换的 VS Code 扩展、一套从选品打分管到退货结案的跨境电商运营台，还有一个能直接走进去的 Three.js 浮空城。每个都有公开仓库或在线地址。","url":"https://siyu0209.github.io/","sameAs":["https://github.com/siyu0209"],"knowsAbout":["FFmpeg","播放内核","Android 客户端","打包发布","多线程与并发","Vue 3","TypeScript","Tailwind CSS","响应式布局","Three.js / WebGL","协议转换","接口对接"]}</script>
+  
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
+    <p class="eyebrow">Portfolio · 2026</p>
+    <h1>周涛 · 技术作品集</h1>
+    <p>2027 届 · 本科在读｜Android 客户端 · 音视频 · AI 工具</p>
+    <p>这里放六个做完并上线的项目：一个聚合多源的 Android 播放器、一个社媒无水印下载器、一个基于 aria2 的 Android 下载管理器、一个给 Claude Code 做协议转换的 VS Code 扩展、一套从选品打分管到退货结案的跨境电商运营台，还有一个能直接走进去的 Three.js 浮空城。每个都有公开仓库或在线地址。</p>
+    <h2>精选项目</h2>
+    <ul><li><a href="/projects/video-player/">Wixot 开源视频播放器</a> — 多源聚合搜索 + HLS 反代，2.5 MB 的纯 Java 播放器</li><li><a href="/projects/media-downloader/">拾光 ShiGuang</a> — 抖音 / B 站无水印批量下载，内置 yt-dlp + FFmpeg</li><li><a href="/projects/claude-code-relay/">Claude Code Relay Proxy</a> — 让只说 Anthropic 协议的 Claude Code，用上只提供 OpenAI 协议的中转站</li><li><a href="/projects/whaleops/">鲸营 WhaleOps 跨境电商运营台</a> — 从选品打分到退货结案，13 个页面走完一条链，零依赖跑在本机</li><li><a href="/projects/motrix-android/">Motrix for Android 下载管理器</a> — 内置 aria2 引擎，原生 Kotlin 界面和原版 3B Web 界面可以切换</li><li><a href="/projects/sky-city/">天空之城 Sky City</a> — 单文件 Three.js 程序化空中城：城堡、村落、瀑布与云海</li></ul>
+    <p><a href="https://github.com/siyu0209">GitHub</a></p></div></div><!--/seo-fallback--></div>
+  </body>
+</html>
