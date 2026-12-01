@@ -3,30 +3,30 @@
   <channel>
     <title>周涛 · 技术笔记</title>
     <link>https://siyu0209.github.io/notes/</link>
-    <description>把项目里踩过的坑按机制写清楚。</description>
+    <description>工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 27 Nov 2026 14:53:11 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:40:33 GMT</lastBuildDate>
     <atom:link href="https://siyu0209.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>HLS 反代：补的不是 Referer，是完整请求上下文</title>
-      <link>https://siyu0209.github.io/notes/hls-relay-headers/</link>
-      <guid isPermaLink="true">https://siyu0209.github.io/notes/hls-relay-headers/</guid>
+      <title>HLS 播放列表结构检查：标签、分片与状态</title>
+      <link>https://siyu0209.github.io/notes/hls-playlist-structure/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/hls-playlist-structure/</guid>
       <pubDate>Sat, 21 Nov 2026 16:00:00 GMT</pubDate>
-      <description>只补 Referer 仍然 403 的四种情况，以及一个能跑通的最小反代结构。</description>
+      <description>离线检查 m3u8 的基本结构，识别媒体列表、变体列表与常见缺项。</description>
     </item>
     <item>
-      <title>把 aria2 塞进 Android：进程、RPC 和两套界面的边界</title>
+      <title>把 aria2 集成到 Android：进程、RPC 与共享状态</title>
       <link>https://siyu0209.github.io/notes/aria2-on-android/</link>
       <guid isPermaLink="true">https://siyu0209.github.io/notes/aria2-on-android/</guid>
       <pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate>
-      <description>静态二进制、进程看护、JSON-RPC 状态模型，以及 3B 界面桥接的关键约束。</description>
+      <description>静态二进制、进程生命周期、JSON-RPC 状态模型，以及双界面的任务同步。</description>
     </item>
     <item>
-      <title>Anthropic ⇄ OpenAI：SSE 转换的边界条件</title>
-      <link>https://siyu0209.github.io/notes/sse-protocol-bridge/</link>
-      <guid isPermaLink="true">https://siyu0209.github.io/notes/sse-protocol-bridge/</guid>
+      <title>统一金额口径与业务状态机</title>
+      <link>https://siyu0209.github.io/notes/whaleops-state-and-money/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/whaleops-state-and-money/</guid>
       <pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate>
-      <description>字段映射只是第一层；半包、事件类型、[DONE] 和断连处理才是会把人卡住的地方。</description>
+      <description>让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。</description>
     </item>
   </channel>
 </rss>

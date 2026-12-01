@@ -31,7 +31,7 @@
       两份文案必须一致，否则爬虫与用户看到的内容会打架。
     -->
     <title>Claude Code Relay Proxy · 周涛</title>
-    <meta name="description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
+    <meta name="description" content="VS Code 扩展在本机启动 HTTP 协议转换服务，适配 Anthropic Messages 与 OpenAI Chat Completions 请求和响应，并支持 SSE 流式事件转换。｜JavaScript / Node.js …" />
     <meta name="author" content="周涛" />
 
     <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
@@ -48,30 +48,32 @@
     <meta property="og:site_name" content="周涛 · 技术作品集" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="Claude Code Relay Proxy · 周涛" />
-    <meta property="og:description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
-    <meta property="og:url" content="https://siyu0209.github.io/projects/claude-code-relay/" />
+    <meta property="og:description" content="VS Code 扩展在本机启动 HTTP 协议转换服务，适配 Anthropic Messages 与 OpenAI Chat Completions 请求和响应，并支持 SSE 流式事件转换。｜JavaScript / Node.js …" />
+    <meta property="og:url" content="https://siyu0209.github.io/projects/vscode-extension/" />
     <meta property="og:image" content="https://siyu0209.github.io/projects/relay-cover.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="1000" />
-    <meta property="og:image:alt" content="Claude Code Relay Proxy · 周涛" />
+    <meta property="og:image:alt" content="Claude Code Relay Proxy 的 VS Code 扩展界面" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Claude Code Relay Proxy · 周涛" />
-    <meta name="twitter:description" content="一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。｜JavaScript…" />
+    <meta name="twitter:description" content="VS Code 扩展在本机启动 HTTP 协议转换服务，适配 Anthropic Messages 与 OpenAI Chat Completions 请求和响应，并支持 SSE 流式事件转换。｜JavaScript / Node.js …" />
     <meta name="twitter:image" content="https://siyu0209.github.io/projects/relay-cover.jpg" />
 
-    <link rel="canonical" href="https://siyu0209.github.io/projects/claude-code-relay/" />
+    <meta name="twitter:image:alt" content="Claude Code Relay Proxy 的 VS Code 扩展界面" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/projects/vscode-extension/" />
     <link
       rel="alternate"
       type="application/rss+xml"
       title="周涛 · 技术笔记"
       href="https://siyu0209.github.io/feed.xml"
     />
-    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
     <meta name="robots" content="index, follow" />
-    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Claude Code Relay Proxy","description":"一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。","url":"https://siyu0209.github.io/projects/claude-code-relay/","image":"https://siyu0209.github.io/projects/relay-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"JavaScript, Node.js, VS Code API, 协议转换, SSE 流式","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/claude-code-relay-proxy"}</script>
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Claude Code Relay Proxy","description":"VS Code 扩展在本机启动 HTTP 协议转换服务，适配 Anthropic Messages 与 OpenAI Chat Completions 请求和响应，并支持 SSE 流式事件转换。","url":"https://siyu0209.github.io/projects/vscode-extension/","image":"https://siyu0209.github.io/projects/relay-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"JavaScript, Node.js, VS Code API, 协议转换, SSE 流式","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/claude-code-relay-proxy"}</script>
   
   <style id="seo-fallback-style">
     .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
@@ -96,11 +98,11 @@
     <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
     <p class="eyebrow">2026 · 周涛</p>
     <h1>Claude Code Relay Proxy</h1>
-    <p>让只说 Anthropic 协议的 Claude Code，用上只提供 OpenAI 协议的中转站</p>
-    <p>一个 VS Code 扩展：在本地起代理，把 Claude Code 发出的 Anthropic /v1/messages 翻成 OpenAI 的 /v1/chat/completions，再把响应和流式分片翻回去。</p>
+    <p>Anthropic Messages 与 OpenAI Chat Completions 协议兼容扩展</p>
+    <p>VS Code 扩展在本机启动 HTTP 协议转换服务，适配 Anthropic Messages 与 OpenAI Chat Completions 请求和响应，并支持 SSE 流式事件转换。</p>
     <h2>关键结果</h2>
-    <ul><li>本地探测上游协议，按需分流</li><li>只改 VS Code 环境变量，停用即还原</li><li>三个文件 945 行，零 npm 依赖</li></ul>
-    <p>Claude Code 可以直接连 OpenAI 格式的中转站，换站只改一处配置；扩展停用即还原，原有的 CCswitch 配置不会被污染。源码与 VSIX 已公开，MIT。</p>
+    <ul><li>兼容两类 API schema，支持请求、响应与 SSE 转换</li><li>配置由扩展管理，停用时恢复原值</li><li>三个文件 945 行，零 npm 依赖</li></ul>
+    <p>把协议适配、状态栏、启停命令与请求日志整合进 VS Code 扩展；源码与 VSIX 已公开，MIT。当前版本仅处理文本消息，图片与工具调用不在转换范围内。</p>
     <p><a href="https://github.com/siyu0209/claude-code-relay-proxy">源码</a> · <a href="https://github.com/siyu0209/claude-code-relay-proxy/releases/download/v0.1.0/claude-code-relay-0.1.0.vsix">下载</a> · <a href="https://github.com/siyu0209/claude-code-relay-proxy#readme">文档</a></p>
     <p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
   </body>

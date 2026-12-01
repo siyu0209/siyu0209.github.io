@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>统一金额口径与业务状态机 · 周涛</title>
+    <meta name="description" content="让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="统一金额口径与业务状态机 · 周涛" />
+    <meta property="og:description" content="让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。" />
+    <meta property="og:url" content="https://siyu0209.github.io/notes/whaleops-state-and-money/" />
+    <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="周涛的个人技术作品集" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="统一金额口径与业务状态机 · 周涛" />
+    <meta name="twitter:description" content="让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。" />
+    <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
+
+    <meta name="twitter:image:alt" content="周涛的个人技术作品集" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/notes/whaleops-state-and-money/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"TechArticle","headline":"统一金额口径与业务状态机","description":"让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。","datePublished":"2026-11-18","inLanguage":"zh-CN","keywords":"Node.js, SQLite, 状态机","url":"https://siyu0209.github.io/notes/whaleops-state-and-money/","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"}}</script>
+  
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner"><p class="eyebrow">Notes</p><h1>统一金额口径与业务状态机</h1><p>让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。</p><p>多页面业务工具容易在两处失去一致性：不同页面重复计算同一金额，以及流程状态被界面随意修改。WhaleOps 将金额拆解与状态迁移集中在业务引擎中，页面负责呈现结果和触发已定义的操作。</p><h2>单一金额模型</h2><p>利润拆解用共享 breakdown 表达。汇总页、测算页和报表读取同一结构，新增金额项时修改业务引擎，不再让每个页面复制一套公式。汇率状态区分已设置、使用默认值与缺失，缺失时通过界面显式提示。</p><pre>// 简化示意：金额项集中建模，页面只读取计算结果。
+function summarize(items) {
+  const breakdown = items.map(({ key, amount }) =&gt; ({
+    key,
+    amount: Number(amount ?? 0),
+  }));
+
+  return {
+    breakdown,
+    total: breakdown.reduce((sum, item) =&gt; sum + item.amount, 0),
+  };
+}</pre><h2>显式状态迁移</h2><p>刊登、履约和退货流程分别定义可用状态及迁移。操作入口从同一份迁移规则生成；服务端再次检查迁移是否合法，避免 UI 状态与数据库记录不一致。</p><pre>function transition(current, next, graph) {
+  if (!graph[current]?.includes(next)) {
+    throw new Error(&quot;非法状态迁移: &quot; + current + &quot; -&gt; &quot; + next);
+  }
+  return next;
+}</pre><h2>验证覆盖</h2><ul><li>覆盖金额拆分、汇率状态与多币种归一规则。</li><li>覆盖每条允许与禁止的状态迁移。</li><li>对没有外键的 27 张表，用事务和断言保护级联删除。</li><li>用 323 条自动化断言检查业务规则、数据边界与界面守卫。</li></ul><p>代码块是模式示意，不等同于 WhaleOps 内部的完整业务实现；项目实际规则以仓库代码和 323 条断言为准。</p><p><a href="/notes/">← 返回笔记列表</a></p></div></div><!--/seo-fallback--></div>
+  </body>
+</html>

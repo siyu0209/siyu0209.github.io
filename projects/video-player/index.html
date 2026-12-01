@@ -31,7 +31,7 @@
       两份文案必须一致，否则爬虫与用户看到的内容会打架。
     -->
     <title>Wixot 开源视频播放器 · 周涛</title>
-    <meta name="description" content="纯 Java + WebView 写的 Android 播放器：聚合多个 Apple CMS 源做搜索，播放走本地 HLS 反代，安装包只有 2.5 MB。｜Java / WebView / Apple CMS 聚合" />
+    <meta name="description" content="基于 Java + WebView 的 Android 播放器：统一接入多个 Apple CMS 源并合并搜索结果；本地 HLS 请求转发层处理播放清单与分片请求，安装包约 2.5 MB。｜Java / WebView / Apple C…" />
     <meta name="author" content="周涛" />
 
     <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
@@ -48,18 +48,20 @@
     <meta property="og:site_name" content="周涛 · 技术作品集" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="Wixot 开源视频播放器 · 周涛" />
-    <meta property="og:description" content="纯 Java + WebView 写的 Android 播放器：聚合多个 Apple CMS 源做搜索，播放走本地 HLS 反代，安装包只有 2.5 MB。｜Java / WebView / Apple CMS 聚合" />
+    <meta property="og:description" content="基于 Java + WebView 的 Android 播放器：统一接入多个 Apple CMS 源并合并搜索结果；本地 HLS 请求转发层处理播放清单与分片请求，安装包约 2.5 MB。｜Java / WebView / Apple C…" />
     <meta property="og:url" content="https://siyu0209.github.io/projects/video-player/" />
     <meta property="og:image" content="https://siyu0209.github.io/projects/player-cover.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="1000" />
-    <meta property="og:image:alt" content="Wixot 开源视频播放器 · 周涛" />
+    <meta property="og:image:alt" content="Wixot Android 视频播放器界面" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Wixot 开源视频播放器 · 周涛" />
-    <meta name="twitter:description" content="纯 Java + WebView 写的 Android 播放器：聚合多个 Apple CMS 源做搜索，播放走本地 HLS 反代，安装包只有 2.5 MB。｜Java / WebView / Apple CMS 聚合" />
+    <meta name="twitter:description" content="基于 Java + WebView 的 Android 播放器：统一接入多个 Apple CMS 源并合并搜索结果；本地 HLS 请求转发层处理播放清单与分片请求，安装包约 2.5 MB。｜Java / WebView / Apple C…" />
     <meta name="twitter:image" content="https://siyu0209.github.io/projects/player-cover.jpg" />
+
+    <meta name="twitter:image:alt" content="Wixot Android 视频播放器界面" />
 
     <link rel="canonical" href="https://siyu0209.github.io/projects/video-player/" />
     <link
@@ -68,10 +70,10 @@
       title="周涛 · 技术笔记"
       href="https://siyu0209.github.io/feed.xml"
     />
-    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
     <meta name="robots" content="index, follow" />
-    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Wixot 开源视频播放器","description":"纯 Java + WebView 写的 Android 播放器：聚合多个 Apple CMS 源做搜索，播放走本地 HLS 反代，安装包只有 2.5 MB。","url":"https://siyu0209.github.io/projects/video-player/","image":"https://siyu0209.github.io/projects/player-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"Java, WebView, Apple CMS 聚合, HLS 反代, Android","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/Wixot"}</script>
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Wixot 开源视频播放器","description":"基于 Java + WebView 的 Android 播放器：统一接入多个 Apple CMS 源并合并搜索结果；本地 HLS 请求转发层处理播放清单与分片请求，安装包约 2.5 MB。","url":"https://siyu0209.github.io/projects/video-player/","image":"https://siyu0209.github.io/projects/player-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"Java, WebView, Apple CMS 接口, HLS 请求转发, Android","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/Wixot"}</script>
   
   <style id="seo-fallback-style">
     .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
@@ -96,12 +98,12 @@
     <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
     <p class="eyebrow">2026 · 周涛</p>
     <h1>Wixot 开源视频播放器</h1>
-    <p>多源聚合搜索 + HLS 反代，2.5 MB 的纯 Java 播放器</p>
-    <p>纯 Java + WebView 写的 Android 播放器：聚合多个 Apple CMS 源做搜索，播放走本地 HLS 反代，安装包只有 2.5 MB。</p>
+    <p>多源 CMS 检索 + 本地 HLS 请求转发，2.5 MB 纯 Java 播放器</p>
+    <p>基于 Java + WebView 的 Android 播放器：统一接入多个 Apple CMS 源并合并搜索结果；本地 HLS 请求转发层处理播放清单与分片请求，安装包约 2.5 MB。</p>
     <h2>关键结果</h2>
-    <ul><li>多源 Apple CMS 聚合搜索，一次输入同时查多个源</li><li>HLS 播放走本地反代，绕开源站的跨域与 Referer 校验</li><li>纯 Java + WebView 实现，安装包 2.5 MB，无重型解码库</li></ul>
-    <p>一个 2.5 MB 的安装包，装完就能多源搜索并直接播放；反代让原本被跨域拦住的源也能正常播，换源只改一条配置。</p>
-    <p><a href="https://github.com/siyu0209/Wixot">源码</a> · <a href="https://github.com/siyu0209/Wixot/releases/latest/download/Wixot-5.2.0.apk">下载</a></p>
+    <ul><li>多源 CMS 接口适配与并发检索</li><li>本地 HLS 请求转发，统一处理播放清单与分片请求</li><li>纯 Java + WebView 实现，安装包约 2.5 MB</li></ul>
+    <p>应用以约 2.5 MB 安装包提供多源检索、HLS 播放与收藏设置；来源规则集中配置，适配调整无需改动页面。</p>
+    <p><a href="https://github.com/siyu0209/Wixot">源码</a> · <a href="https://github.com/siyu0209/Wixot/raw/refs/heads/main/Wixot-5.2.0.apk">下载</a></p>
     <p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
   </body>
 </html>

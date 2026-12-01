@@ -31,7 +31,7 @@
       两份文案必须一致，否则爬虫与用户看到的内容会打架。
     -->
     <title>工具实验室 · 周涛</title>
-    <meta name="description" content="两个纯前端工具：FFmpeg 命令构建器与 HLS 播放列表检查；生成命令、解析分片与密钥，不上传文件。" />
+    <meta name="description" content="在浏览器生成 FFmpeg 命令，或粘贴 HLS 播放列表检查标签与分片结构；不上传文件，不请求列表中的地址。" />
     <meta name="author" content="周涛" />
 
     <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
@@ -48,18 +48,20 @@
     <meta property="og:site_name" content="周涛 · 技术作品集" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="工具实验室 · 周涛" />
-    <meta property="og:description" content="两个纯前端工具：FFmpeg 命令构建器与 HLS 播放列表检查；生成命令、解析分片与密钥，不上传文件。" />
+    <meta property="og:description" content="在浏览器生成 FFmpeg 命令，或粘贴 HLS 播放列表检查标签与分片结构；不上传文件，不请求列表中的地址。" />
     <meta property="og:url" content="https://siyu0209.github.io/lab/" />
     <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="周涛 · 技术作品集：Android 客户端 / WebGL 场景 / AI 工具链" />
+    <meta property="og:image:alt" content="周涛的个人技术作品集" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="工具实验室 · 周涛" />
-    <meta name="twitter:description" content="两个纯前端工具：FFmpeg 命令构建器与 HLS 播放列表检查；生成命令、解析分片与密钥，不上传文件。" />
+    <meta name="twitter:description" content="在浏览器生成 FFmpeg 命令，或粘贴 HLS 播放列表检查标签与分片结构；不上传文件，不请求列表中的地址。" />
     <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
+
+    <meta name="twitter:image:alt" content="周涛的个人技术作品集" />
 
     <link rel="canonical" href="https://siyu0209.github.io/lab/" />
     <link
@@ -68,10 +70,10 @@
       title="周涛 · 技术笔记"
       href="https://siyu0209.github.io/feed.xml"
     />
-    <script type="module" crossorigin src="/assets/index-Dau7q69N.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BRguuDun.css">
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
     <meta name="robots" content="index, follow" />
-    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"WebApplication","name":"工具实验室","description":"两个纯前端工具：FFmpeg 命令构建器与 HLS 播放列表检查；生成命令、解析分片与密钥，不上传文件。","url":"https://siyu0209.github.io/lab/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"zh-CN","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"}}</script>
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"WebApplication","name":"工具实验室","description":"在浏览器生成 FFmpeg 命令，或粘贴 HLS 播放列表检查标签与分片结构；不上传文件，不请求列表中的地址。","url":"https://siyu0209.github.io/lab/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"zh-CN","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"}}</script>
   
   <style id="seo-fallback-style">
     .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
@@ -95,12 +97,12 @@
     <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
     <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
     <p class="eyebrow">Lab · 06</p>
-    <h1>FFmpeg 命令构建器</h1>
-    <p>两个纯前端工具：FFmpeg 命令构建器与 HLS 播放列表检查；生成命令、解析分片与密钥，不上传文件。</p>
-    <h2>FFmpeg</h2>
+    <h1>工具实验室</h1>
+    <p>在浏览器生成 FFmpeg 命令，或粘贴 HLS 播放列表检查标签与分片结构；不上传文件，不请求列表中的地址。</p>
+    <h2>FFmpeg 命令构建器</h2>
     <pre>ffmpeg -i input.mp4 -c:v libx264 -preset medium -crf 23 -vf scale=-2:1080 -c:a aac -b:a 128k -movflags +faststart input-out.mp4</pre>
-    <h2>HLS</h2>
-    <p>粘贴 m3u8，解析分片、密钥与子播放列表，生成反代改写后的播放列表。</p>
+    <h2>HLS 播放列表结构检查</h2>
+    <p>粘贴 m3u8 文本，检查文件头、媒体分片和变体列表的基本结构；不请求链接，也不改写 URI。</p>
     <p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
   </body>
 </html>
