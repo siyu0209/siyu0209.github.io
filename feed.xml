@@ -3,10 +3,17 @@
   <channel>
     <title>周涛 · 技术笔记</title>
     <link>https://siyu0209.github.io/notes/</link>
-    <description>工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。</description>
+    <description>工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 08:40:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 13:50:00 GMT</lastBuildDate>
     <atom:link href="https://siyu0209.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>把 16 个文档工具压成一套契约</title>
+      <link>https://siyu0209.github.io/notes/office-forge-contract-and-render/</link>
+      <guid isPermaLink="true">https://siyu0209.github.io/notes/office-forge-contract-and-render/</guid>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <description>为什么先定中间表示再写适配器，以及不静默降级的代价。</description>
+    </item>
     <item>
       <title>HLS 播放列表结构检查：标签、分片与状态</title>
       <link>https://siyu0209.github.io/notes/hls-playlist-structure/</link>

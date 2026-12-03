@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>把 16 个文档工具压成一套契约 · 周涛</title>
+    <meta name="description" content="为什么先定中间表示再写适配器，以及不静默降级的代价。" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="把 16 个文档工具压成一套契约 · 周涛" />
+    <meta property="og:description" content="为什么先定中间表示再写适配器，以及不静默降级的代价。" />
+    <meta property="og:url" content="https://siyu0209.github.io/notes/office-forge-contract-and-render/" />
+    <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="周涛的个人技术作品集" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="把 16 个文档工具压成一套契约 · 周涛" />
+    <meta name="twitter:description" content="为什么先定中间表示再写适配器，以及不静默降级的代价。" />
+    <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
+
+    <meta name="twitter:image:alt" content="周涛的个人技术作品集" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/notes/office-forge-contract-and-render/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"TechArticle","headline":"把 16 个文档工具压成一套契约","description":"为什么先定中间表示再写适配器，以及不静默降级的代价。","datePublished":"2026-12-03","inLanguage":"zh-CN","keywords":"Node.js, Python, 插件架构","url":"https://siyu0209.github.io/notes/office-forge-contract-and-render/","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"}}</script>
+  
+  <style id="font-face">
+    @font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-subset.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+  </style>
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner"><p class="eyebrow">Notes</p><h1>把 16 个文档工具压成一套契约</h1><p>为什么先定中间表示再写适配器，以及不静默降级的代价。</p><p>Office Forge 对外是 16 个工具，读起来像 16 个独立功能。实现上它们只有一套参数契约，按文件扩展名路由到具体模块；渲染侧再统一落到一个中间表示。这篇笔记写三件事：为什么先定契约、中间表示到底解决什么、以及为什么宁可直接报错。</p><h2>十六个入口，一套契约</h2><p>每个工具只声明自己接受什么参数、返回什么结构，不关心底下是 docx 还是 pptx。调用方换格式时改的是 <code class="rounded bg-surface-hover px-1.5 py-0.5 font-mono text-[0.92em] text-fg">path</code>，不是调用代码。引擎拿到请求后先按扩展名选模块，再把参数按该模块的 schema 校验一遍，缺项直接拒绝，不做猜测性补全。</p><ul><li>工具层只做参数校验与路由，不含格式逻辑。</li><li>格式模块只处理一种容器，彼此不互相调用。</li><li>可选后端（COM、LibreOffice）都在同一层后面，调用方看不到差异。</li><li>新增格式等于新增一个模块加一条路由，不改已有代码。</li></ul><h2>中间表示是唯一的接缝</h2><p>渲染侧最容易失控的地方是「每个引擎一套排版参数」。做法是先落到一个与引擎无关的中间表示：一页有哪些块、块的层级、每块的内容与样式意图，都在这一层说清；再由适配器把中间表示翻译成目标引擎的原生对象。换引擎时改的是适配器，不是调用方，也不是内容。</p><pre>// 契约形状（示意，非完整实现）
+const deck = {
+  theme: &#x27;ikb&#x27;,
+  slides: [
+    { layout: &#x27;statement&#x27;, title: &#x27;一个中间表示&#x27;, blocks: [] },
+  ],
+}
+
+await office.render({ path: &#x27;out.pptx&#x27;, ir: deck, engine: &#x27;guizang&#x27; })</pre><p>中间表示只描述意图，不描述像素。字号、行距、留白由适配器按自己的设计系统决定，这样同一份内容在不同引擎上都不会塌。</p><h2>不静默降级</h2><p>文档工具最容易埋的坑是「悄悄少了一点东西」：字体缺了换一个、图片路径错了跳过、公式算不出来留空。用户拿到的是一个能打开但不对的文件，比直接失败更糟。所以所有失败路径都走同一套错误码，一共 19 个，覆盖参数、格式、资源、后端四类；每个错误码对应一句能定位到具体文件与具体操作的话。</p><ul><li>参数不合法，报错，不按默认值继续。</li><li>引用的字体或图片缺失，报错并列出缺失项，不替换。</li><li>可选后端不可用，报错并说明该后端需要什么，不回落到另一个后端。</li><li>递归结构与超大输入由全量上限拦截，不做截断。</li></ul><h2>测试基线怎么算出来的</h2><p>675 条断言不是估的，是跑出来的：引擎用例 334、模糊输入 45、插件契约 72、配置 14、兼容性 54、基准 13、COM 清理 3、PPT 桥接 140。这些分组的意义不同：引擎用例验证渲染结果，模糊输入验证不会崩，契约用例验证 16 个工具的参数与返回结构没有漂移。加一个工具就要同时加这三类，否则基线不算通过。</p><pre>$ npm test
+engine 334 · fuzz 45 · plugin 72 · config 14
+compatibility 54 · benchmark 13 · com 3 · bridge 140
+675 passed</pre><p>这篇写的是设计约束，不是性能对比。40 套主题与 6 个引擎的数量会继续变，契约与错误码这两层是刻意保持稳定的。</p><p><a href="/notes/">← 返回笔记列表</a></p></div></div><!--/seo-fallback--></div>
+
+  </body>
+</html>

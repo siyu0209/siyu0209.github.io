@@ -31,7 +31,7 @@
       两份文案必须一致，否则爬虫与用户看到的内容会打架。
     -->
     <title>技术笔记 · 周涛</title>
-    <meta name="description" content="工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
+    <meta name="description" content="工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
     <meta name="author" content="周涛" />
 
     <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
@@ -48,7 +48,7 @@
     <meta property="og:site_name" content="周涛 · 技术作品集" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="技术笔记 · 周涛" />
-    <meta property="og:description" content="工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
+    <meta property="og:description" content="工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
     <meta property="og:url" content="https://siyu0209.github.io/notes/" />
     <meta property="og:image" content="https://siyu0209.github.io/og-cover.png" />
     <meta property="og:image:type" content="image/png" />
@@ -58,7 +58,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="技术笔记 · 周涛" />
-    <meta name="twitter:description" content="工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
+    <meta name="twitter:description" content="工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。" />
     <meta name="twitter:image" content="https://siyu0209.github.io/og-cover.png" />
 
     <meta name="twitter:image:alt" content="周涛的个人技术作品集" />
@@ -73,11 +73,14 @@
     <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
     <meta name="robots" content="index, follow" />
-    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"Blog","name":"技术笔记","description":"工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。","url":"https://siyu0209.github.io/notes/","inLanguage":"zh-CN","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"blogPost":[{"@type":"TechArticle","headline":"HLS 播放列表结构检查：标签、分片与状态","url":"https://siyu0209.github.io/notes/hls-playlist-structure/","datePublished":"2026-11-22"},{"@type":"TechArticle","headline":"把 aria2 集成到 Android：进程、RPC 与共享状态","url":"https://siyu0209.github.io/notes/aria2-on-android/","datePublished":"2026-11-20"},{"@type":"TechArticle","headline":"统一金额口径与业务状态机","url":"https://siyu0209.github.io/notes/whaleops-state-and-money/","datePublished":"2026-11-18"}]}</script>
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"Blog","name":"技术笔记","description":"工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。","url":"https://siyu0209.github.io/notes/","inLanguage":"zh-CN","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"blogPost":[{"@type":"TechArticle","headline":"把 16 个文档工具压成一套契约","url":"https://siyu0209.github.io/notes/office-forge-contract-and-render/","datePublished":"2026-12-03"},{"@type":"TechArticle","headline":"HLS 播放列表结构检查：标签、分片与状态","url":"https://siyu0209.github.io/notes/hls-playlist-structure/","datePublished":"2026-11-22"},{"@type":"TechArticle","headline":"把 aria2 集成到 Android：进程、RPC 与共享状态","url":"https://siyu0209.github.io/notes/aria2-on-android/","datePublished":"2026-11-20"},{"@type":"TechArticle","headline":"统一金额口径与业务状态机","url":"https://siyu0209.github.io/notes/whaleops-state-and-money/","datePublished":"2026-11-18"}]}</script>
   
+  <style id="font-face">
+    @font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-subset.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+  </style>
   <style id="seo-fallback-style">
     .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
-      font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
       font-size:15px;line-height:1.75;padding:3rem 1.5rem}
     .seo-fallback__inner{max-width:42rem;margin:0 auto}
     .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
@@ -95,6 +98,7 @@
   </head>
   <body>
     <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
-    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner"><p class="eyebrow">Notes</p><h1>技术笔记</h1><p>工程笔记：HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。</p><ul><li><a href="/notes/hls-playlist-structure/">HLS 播放列表结构检查：标签、分片与状态</a> — 离线检查 m3u8 的基本结构，识别媒体列表、变体列表与常见缺项。</li><li><a href="/notes/aria2-on-android/">把 aria2 集成到 Android：进程、RPC 与共享状态</a> — 静态二进制、进程生命周期、JSON-RPC 状态模型，以及双界面的任务同步。</li><li><a href="/notes/whaleops-state-and-money/">统一金额口径与业务状态机</a> — 让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。</li></ul><p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner"><p class="eyebrow">Notes</p><h1>技术笔记</h1><p>工程笔记：把 16 个文档工具压成一套契约；HLS 播放列表结构检查：标签、分片与状态；把 aria2 集成到 Android：进程、RPC 与共享状态；统一金额口径与业务状态机。</p><ul><li><a href="/notes/office-forge-contract-and-render/">把 16 个文档工具压成一套契约</a> — 为什么先定中间表示再写适配器，以及不静默降级的代价。</li><li><a href="/notes/hls-playlist-structure/">HLS 播放列表结构检查：标签、分片与状态</a> — 离线检查 m3u8 的基本结构，识别媒体列表、变体列表与常见缺项。</li><li><a href="/notes/aria2-on-android/">把 aria2 集成到 Android：进程、RPC 与共享状态</a> — 静态二进制、进程生命周期、JSON-RPC 状态模型，以及双界面的任务同步。</li><li><a href="/notes/whaleops-state-and-money/">统一金额口径与业务状态机</a> — 让运营台的页面共享同一业务模型，并将流程迁移约束为可验证的状态图。</li></ul><p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
+
   </body>
 </html>

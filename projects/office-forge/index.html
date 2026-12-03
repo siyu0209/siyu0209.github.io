@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080A" />
+
+    <!--
+      主题定色：localStorage 优先，没有就用深色（站点默认外观）。
+      必须放在样式表之前执行，否则浅色用户会先看到一帧深色再被切回来。
+      运行时切换逻辑在 src/composables/useTheme.js。
+    -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#07080A')
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]')
+          if (schemeMeta) schemeMeta.setAttribute('content', theme)
+        } catch (error) {}
+      })()
+    </script>
+
+    <!--
+      标题与描述：这里是静态兜底，路由切换后由 src/utils/seo.js 覆盖。
+      两份文案必须一致，否则爬虫与用户看到的内容会打架。
+    -->
+    <title>Office Forge 文档工具集 · 周涛</title>
+    <meta name="description" content="一个把 Office 文档当数据结构处理的工具集：16 个工具共用一套 JSON 契约与中间表示，同一份 spec 可分别交给 6 个渲染引擎输出 PPTX / HTML，并内置审计、批量、模板填充与可选的本机 Office 后端。｜Node.js / Python / JSON Schema" />
+    <meta name="author" content="周涛" />
+
+    <!-- 站点图标：SVG 优先，首字母 Z。/ 由 Vite 替换，子路径部署也不会 404 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph / Twitter：分享卡片。
+      https://siyu0209.github.io/ 由 vite.config.js 在构建期替换成真实站点地址（含子路径），
+      因为大部分平台的爬虫不执行 JS，运行时 seo.js 改的标签它们读不到。
+      构建时注入：$env:VITE_SITE_URL='https://siyu0209.github.io'; $env:BASE_PATH='/portfolio/'; npm run build
+    -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="周涛 · 技术作品集" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Office Forge 文档工具集 · 周涛" />
+    <meta property="og:description" content="一个把 Office 文档当数据结构处理的工具集：16 个工具共用一套 JSON 契约与中间表示，同一份 spec 可分别交给 6 个渲染引擎输出 PPTX / HTML，并内置审计、批量、模板填充与可选的本机 Office 后端。｜Node.js / Python / JSON Schema" />
+    <meta property="og:url" content="https://siyu0209.github.io/projects/office-forge/" />
+    <meta property="og:image" content="https://siyu0209.github.io/projects/officeforge-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1000" />
+    <meta property="og:image:alt" content="Office Forge 展示页封面：深蓝底上写着「把 Word / Excel / PowerPoint / PDF 变成可编程的文档原语」" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Office Forge 文档工具集 · 周涛" />
+    <meta name="twitter:description" content="一个把 Office 文档当数据结构处理的工具集：16 个工具共用一套 JSON 契约与中间表示，同一份 spec 可分别交给 6 个渲染引擎输出 PPTX / HTML，并内置审计、批量、模板填充与可选的本机 Office 后端。｜Node.js / Python / JSON Schema" />
+    <meta name="twitter:image" content="https://siyu0209.github.io/projects/officeforge-cover.jpg" />
+
+    <meta name="twitter:image:alt" content="Office Forge 展示页封面：深蓝底上写着「把 Word / Excel / PowerPoint / PDF 变成可编程的文档原语」" />
+
+    <link rel="canonical" href="https://siyu0209.github.io/projects/office-forge/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="周涛 · 技术笔记"
+      href="https://siyu0209.github.io/feed.xml"
+    />
+    <script type="module" crossorigin src="/assets/index-B1EBiEdo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYbbgW0k.css">
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" id="site-jsonld">{"@context":"https://schema.org","@type":"CreativeWork","name":"Office Forge 文档工具集","description":"一个把 Office 文档当数据结构处理的工具集：16 个工具共用一套 JSON 契约与中间表示，同一份 spec 可分别交给 6 个渲染引擎输出 PPTX / HTML，并内置审计、批量、模板填充与可选的本机 Office 后端。","url":"https://siyu0209.github.io/projects/office-forge/","image":"https://siyu0209.github.io/projects/officeforge-cover.jpg","inLanguage":"zh-CN","dateCreated":"2026","keywords":"Node.js, Python, JSON Schema, Deck IR, 插件架构","author":{"@type":"Person","name":"周涛","url":"https://siyu0209.github.io/"},"codeRepository":"https://github.com/siyu0209/dsh-office-forge"}</script>
+  
+  <style id="font-face">
+    @font-face{font-family:"Noto Sans SC";src:url("/fonts/noto-sans-sc-subset.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+  </style>
+  <style id="seo-fallback-style">
+    .seo-fallback{min-height:100vh;background:#07080a;color:#d4dae2;
+      font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size:15px;line-height:1.75;padding:3rem 1.5rem}
+    .seo-fallback__inner{max-width:42rem;margin:0 auto}
+    .seo-fallback h1{font-size:2rem;line-height:1.2;color:#eef2f6;margin:.75rem 0 0}
+    .seo-fallback h2{font-size:1rem;color:#eef2f6;margin:2rem 0 .5rem}
+    .seo-fallback p{margin:.75rem 0}
+    .seo-fallback ul{margin:.5rem 0;padding-left:1.25rem}
+    .seo-fallback li{margin:.35rem 0}
+    .seo-fallback a{color:#ff8259;text-decoration:none}
+    .seo-fallback .eyebrow{font-family:Consolas,monospace;font-size:.75rem;
+      letter-spacing:.18em;text-transform:uppercase;color:#6f7a88}
+    .seo-fallback pre{margin:.75rem 0;padding:.75rem 1rem;overflow:auto;
+      border:1px solid #1e242c;border-radius:6px;background:#0b0d11;
+      font-family:Consolas,monospace;font-size:.8125rem;line-height:1.6}
+  </style>
+  </head>
+  <body>
+    <!-- Vue 应用挂载点，全站唯一 HTML 入口 -->
+    <div id="app"><!--seo-fallback--><div class="seo-fallback"><div class="seo-fallback__inner">
+    <p class="eyebrow">2026 · 周涛</p>
+    <h1>Office Forge 文档工具集</h1>
+    <p>把 Word / Excel / PowerPoint / PDF 变成可编程的文档原语：16 个工具共用一套中间表示与 6 个渲染引擎</p>
+    <p>一个把 Office 文档当数据结构处理的工具集：16 个工具共用一套 JSON 契约与中间表示，同一份 spec 可分别交给 6 个渲染引擎输出 PPTX / HTML，并内置审计、批量、模板填充与可选的本机 Office 后端。</p>
+    <h2>关键结果</h2>
+    <ul><li>16 个工具共用一套 JSON 契约，输出结构可校验</li><li>同一份中间表示，6 个渲染引擎各自输出</li><li>675 条自动化断言，19 个错误码覆盖失败路径</li></ul>
+    <p>16 个工具、6 个渲染引擎、40 套主题与 38 个版式，代码 12,769 行。测试基线 675 条断言分七组跑完，另有 13 个性能用例记录耗时与峰值内存。版本从 0.10 走到 3.5.9，共 56 个迭代包，每个版本的变更都写在 CHANGELOG 里。</p>
+    <p><a href="/projects/office-forge/deck.html">项目演示（5 页）</a> · <a href="/notes/office-forge-contract-and-render/">机制笔记：把 16 个文档工具压成一套契约</a></p>
+    <p><a href="https://github.com/siyu0209/dsh-office-forge">源码</a> · <a href="https://github.com/siyu0209/dsh-office-forge#readme">文档</a></p>
+    <p><a href="/">← 返回作品集</a></p></div></div><!--/seo-fallback--></div>
+
+  </body>
+</html>
